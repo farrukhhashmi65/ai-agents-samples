@@ -31,5 +31,18 @@ def onboarding_policy() -> str:
     """Partner onboarding checklist."""
     return "1. Trade license verified  2. KYC on owners  3. API keys issued  4. Test transactions passed"
 
+@mcp.tool()
+def list_partners_by_status(status: str) -> str:
+    """List all partners with a given status: Live, Onboarding or Suspended."""
+    matches = []
+    for pid, p in PARTNERS.items():
+        if p["status"].lower() == status.lower():
+            matches.append(f"{p['name']} ({pid})")
+    if not matches:
+        return f"No partners with status {status}"
+    return ", ".join(matches)
+
+
+
 if __name__ == "__main__":
     mcp.run()
